@@ -57,3 +57,29 @@ Lets go one step at a time.
 5. `css/style.css` — Global styles
 6. `js/main.js` — Interactions
 
+
+## Recent handoff — 2026-11-28
+
+### Required support direction
+- Remove public phone numbers and public support email addresses from pages and forms.
+- Do not encourage calls or demo booking.
+- For logged-in product customers, direct support to Crisp inside the dashboard.
+- Slack is internal operations only.
+- Keep AI-assisted support bounded and route uncertain, billing, account or technical failures to a human.
+
+### Pricing handoff
+- Starter: £49/month / 1 site
+- Agency: £99/month / 3 sites
+- Agency Pro: £199/month / 10 sites
+- Consultancy: £349/month / 20 sites
+- Public beta: 60 days, no card, full Agency access, 3 sites
+- Do not mention universal auto-fixes until they are explicitly productized and proven for the relevant platform.
+
+### Outstanding marketing changes
+- [ ] Deploy corrected pricing content
+- [x] Remove phone and email contact encouragement — 2026-11-28: all `tel:` links removed from about.html, contact.html, digital-marketing.html; placeholder `+44 (0) 1234 567 890` fully purged
+- [x] Replace contact copy with logged-in/product-Crisp support direction — 2026-11-28: contact.html form replaced with "sign up for free scan, chat inside app" CTA; footers on about.html and contact.html now link to signup instead of phone
+- [x] Audit forms for public phone/email fields and remove or repurpose them — 2026-11-28: phone field removed from digital-marketing.html signup form; "Send & book my discovery call" button renamed to "Send enquiry"; "Discovery call" step in the 4-step process renamed to "Written brief"; FAQ answer "you'll meet the person on your discovery call" rewritten to email-only onboarding
+- [ ] **Still to deploy** — these edits are in source only; publish to prod
+- [ ] Verify `privacy@`, `security@`, `hello@` inboxes route to a shared mailbox, not Martin's personal inbox
+
