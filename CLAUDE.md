@@ -76,10 +76,17 @@ Lets go one step at a time.
 - Do not mention universal auto-fixes until they are explicitly productized and proven for the relevant platform.
 
 ### Outstanding marketing changes
-- [ ] Deploy corrected pricing content
+- [x] Deploy corrected pricing content — 2026-11-28: 5-plan teaser pills + Consultancy footer link shipped to prod (commit 847f864)
 - [x] Remove phone and email contact encouragement — 2026-11-28: all `tel:` links removed from about.html, contact.html, digital-marketing.html; placeholder `+44 (0) 1234 567 890` fully purged
 - [x] Replace contact copy with logged-in/product-Crisp support direction — 2026-11-28: contact.html form replaced with "sign up for free scan, chat inside app" CTA; footers on about.html and contact.html now link to signup instead of phone
 - [x] Audit forms for public phone/email fields and remove or repurpose them — 2026-11-28: phone field removed from digital-marketing.html signup form; "Send & book my discovery call" button renamed to "Send enquiry"; "Discovery call" step in the 4-step process renamed to "Written brief"; FAQ answer "you'll meet the person on your discovery call" rewritten to email-only onboarding
-- [ ] **Still to deploy** — these edits are in source only; publish to prod
-- [ ] Verify `privacy@`, `security@`, `hello@` inboxes route to a shared mailbox, not Martin's personal inbox
+
+### 🔴 Critical — broken email domain across whole site (found 2026-11-28)
+- [ ] **Fix 9 broken `stormcloudai.com` mailto links** — the `.com` domain is **NOT REGISTERED** (confirmed via whois: "No match for domain STORMCLOUDAI.COM"). Every `hello@`, `privacy@`, `security@` email on the marketing site currently bounces. Files affected: `contact.html` (4), `digital-marketing.html` (2), `pricing.html` (1), `index.html` (1), `services.html` (1). The real domain is `stormcloudai.co.uk` (MX → Google Workspace, SPF authorised).
+  - **GDPR risk:** `privacy@stormcloudai.com` on the privacy page is the official DPO contact. Data subject requests have a 30-day response window under UK GDPR — if the inbox doesn't exist, non-response = ICO fine risk.
+  - **Fix plan:** rewrite all `stormcloudai.com` → `stormcloudai.co.uk`; one commit, one deploy.
+  - **Prerequisite:** confirm `hello@`, `privacy@`, `security@` aliases exist in Google Workspace admin on `stormcloudai.co.uk` — if they don't, create as aliases forwarding to the primary Workspace user (2 min in Workspace admin).
+
+### Still open (support model)
+- [ ] Verify `hello@stormcloudai.co.uk` inbox (post .com → .co.uk rewrite) routes to a shared mailbox / Wendy, not Martin's personal inbox
 
